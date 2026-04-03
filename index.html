@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZAK✦S BANK · Obesity & Metabolism</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+  --bg:        #080c18;
+  --surface:   #0f1524;
+  --surface2:  #141b2e;
+  --card:      #141b2e;
+  --border:    rgba(255,255,255,0.07);
+  --border2:   rgba(255,255,255,0.14);
+  --ink:       #e8edf8;
+  --ink2:      #8a93ac;
+  --ink3:      #4e566a;
+  --cyan:      #38bdf8;
+  --green:     #34d399;
+  --red:       #f87171;
+  --gold:      #fbbf24;
+  --purple:    #a78bfa;
+  --pink:      #f472b6;
+  --cyan-dim:  rgba(56,189,248,0.12);
+  --green-dim: rgba(52,211,153,0.12);
+  --red-dim:   rgba(248,113,113,0.12);
+  --gold-dim:  rgba(251,191,36,0.12);
+  --purple-dim:rgba(167,139,250,0.12);
+  --glow-c:    0 0 24px rgba(56,189,248,0.2);
+  --glow-g:    0 0 24px rgba(52,211,153,0.2);
+}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ── ANIMATED BG ── */
+.bg-wrap{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+
+.bg-gradient{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 55% at 10% 15%, rgba(56,189,248,0.09) 0%, transparent 55%),
+    radial-gradient(ellipse 55% 45% at 90% 85%, rgba(52,211,153,0.07) 0%, transparent 55%),
+    radial-gradient(ellipse 45% 50% at 55% 50%, rgba(167,139,250,0.06) 0%, transparent 55%),
+    radial-gradient(ellipse 35% 30% at 80% 20%, rgba(251,191,36,0.04) 0%, transparent 50%);
+  animation:bgShift 12s ease-in-out infinite;
+}
+@keyframes bgShift{
+  0%,100%{transform:scale(1) rotate(0deg);}
+  33%{transform:scale(1.04) rotate(0.5deg);}
+  66%{transform:scale(0.97) rotate(-0.3deg);}
+}
+
+.bg-dots{
+  position:absolute;inset:0;
+  background-image:radial-gradient(circle, rgba(56,189,248,0.06) 1px, transparent 1px);
+  background-size:32px 32px;
+  animation:dotsDrift 20s linear infinite;
+}
+@keyframes dotsDrift{from{background-position:0 0}to{background-position:32px 32px}}
+
+.scan-line{
+  position:absolute;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,rgba(56,189,248,0.25),rgba(167,139,250,0.2),transparent);
+  animation:scan 15s linear infinite;top:-2px;
+}
+@keyframes scan{from{top:-2px}to{top:100%}}
+
+/* Floating orbs */
+.orb{
+  position:absolute;border-radius:50%;filter:blur(90px);
+  animation:orbFloat ease-in-out infinite;
+}
+.orb1{width:420px;height:420px;background:rgba(56,189,248,0.08);top:-150px;left:-120px;animation-duration:11s;}
+.orb2{width:320px;height:320px;background:rgba(52,211,153,0.07);bottom:-80px;right:-80px;animation-duration:9s;animation-delay:2s;}
+.orb3{width:220px;height:220px;background:rgba(167,139,250,0.06);top:35%;left:10%;animation-duration:13s;animation-delay:5s;}
+.orb4{width:180px;height:180px;background:rgba(251,191,36,0.05);top:20%;right:15%;animation-duration:10s;animation-delay:3s;}
+@keyframes orbFloat{
+  0%,100%{transform:translate(0,0) scale(1);}
+  33%{transform:translate(20px,-15px) scale(1.05);}
+  66%{transform:translate(-15px,20px) scale(0.95);}
+}
+
+/* Floating icons */
+.float-icon{
+  position:absolute;font-size:1.15rem;opacity:0;
+  animation:floatUp linear infinite;pointer-events:none;
+}
+@keyframes floatUp{
+  0%{transform:translateY(100vh) rotate(0deg);opacity:0;}
+  8%{opacity:0.14;}92%{opacity:0.14;}
+  100%{transform:translateY(-80px) rotate(360deg);opacity:0;}
+}
+
+/* ── SPLASH ── */
+#splash{
+  position:fixed;inset:0;z-index:200;
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;
+}
+#splash.hidden{display:none;}
+
+/* Logo */
+.splash-logo-row{
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:10px;
+  animation:riseUp .9s cubic-bezier(.34,1.56,.64,1) .15s both;
+}
+.logo-icon-big{
+  width:52px;height:52px;border-radius:14px;
+  background:linear-gradient(135deg,var(--cyan),var(--purple));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:700;color:#060810;
+  box-shadow:0 0 30px rgba(56,189,248,0.4),0 0 60px rgba(56,189,248,0.15);
+  animation:iconPulse 2.5s ease-in-out infinite;
+}
+@keyframes iconPulse{
+  0%,100%{box-shadow:0 0 24px rgba(56,189,248,0.35),0 0 50px rgba(56,189,248,0.1);}
+  50%{box-shadow:0 0 40px rgba(56,189,248,0.6),0 0 80px rgba(56,189,248,0.2);}
+}
+.splash-logo-text{
+  font-family:'Syne',sans-serif;font-size:clamp(3rem,8vw,4.5rem);font-weight:800;
+  letter-spacing:-2px;line-height:1;
+  background:linear-gradient(135deg,#e8edf8,var(--cyan),var(--purple));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 30px rgba(56,189,248,0.25));
+}
+.splash-star{
+  color:var(--gold);-webkit-text-fill-color:var(--gold);
+  display:inline-block;
+  animation:starSpin 2s ease-in-out infinite alternate;
+  filter:drop-shadow(0 0 14px var(--gold));
+}
+@keyframes starSpin{
+  from{transform:scale(1) rotate(0deg);filter:drop-shadow(0 0 8px var(--gold));}
+  to{transform:scale(1.4) rotate(20deg);filter:drop-shadow(0 0 24px var(--gold));}
+}
+
+.splash-subtitle{
+  font-size:10px;letter-spacing:4.5px;text-transform:uppercase;
+  color:var(--ink3);margin-bottom:18px;
+  font-family:'JetBrains Mono',monospace;
+  animation:riseUp .8s ease .3s both;
+}
+
+/* Topic badge */
+.topic-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,rgba(167,139,250,0.12),rgba(56,189,248,0.08));
+  border:1px solid rgba(167,139,250,0.3);
+  border-radius:50px;padding:8px 20px;
+  margin-bottom:28px;
+  animation:riseUp .8s ease .4s both;
+  position:relative;overflow:hidden;
+}
+.topic-badge::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.06),transparent);
+  animation:shimmer 3s linear infinite;
+}
+@keyframes shimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.badge-dot{
+  width:8px;height:8px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 10px var(--green);
+  animation:blink 1.4s ease-in-out infinite;
+}
+.badge-text{
+  font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;
+  color:var(--purple);letter-spacing:1px;
+}
+
+/* ECG */
+.ecg-wrap{
+  width:min(460px,90vw);margin:0 auto 24px;
+  animation:riseUp .8s ease .45s both;
+}
+.ecg-wrap svg{display:block;width:100%;}
+
+/* Timer toggle */
+.timer-toggle{
+  display:flex;align-items:center;gap:14px;
+  background:var(--surface);border:1px solid var(--border2);
+  border-radius:14px;padding:14px 22px;
+  margin-bottom:20px;cursor:pointer;
+  transition:all .25s ease;
+  animation:riseUp .8s ease .5s both;
+  user-select:none;
+  width:min(360px,90vw);
+  position:relative;overflow:hidden;
+}
+.timer-toggle::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(56,189,248,0.04),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.timer-toggle:hover::before{opacity:1;}
+.timer-toggle:hover{border-color:rgba(56,189,248,0.35);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.3);}
+.tt-icon{font-size:20px;}
+.tt-label{font-size:13px;font-weight:600;color:var(--ink);}
+.tt-sub{font-size:11px;color:var(--ink3);margin-top:2px;}
+.tt-switch{
+  margin-left:auto;width:46px;height:26px;border-radius:13px;
+  background:var(--ink3);border:none;position:relative;
+  transition:all .35s ease;flex-shrink:0;
+}
+.tt-switch.on{background:var(--cyan);box-shadow:0 0 16px rgba(56,189,248,0.5);}
+.tt-knob{
+  position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;
+  background:#fff;transition:transform .35s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 2px 6px rgba(0,0,0,0.5);
+}
+.tt-switch.on .tt-knob{transform:translateX(20px);}
+
+/* Splash btn */
+.splash-btn{
+  padding:15px 54px;border-radius:50px;border:none;cursor:pointer;
+  font-family:'Syne',sans-serif;font-size:15px;font-weight:700;letter-spacing:.5px;
+  background:linear-gradient(135deg,var(--cyan),var(--green));
+  color:#060810;
+  box-shadow:0 8px 32px rgba(56,189,248,0.35);
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);
+  animation:riseUp .8s ease .65s both;
+  position:relative;overflow:hidden;
+}
+.splash-btn::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);
+  transform:translateX(-100%);
+  transition:transform 0s;
+}
+.splash-btn:hover::before{transform:translateX(100%);transition:transform .5s ease;}
+.splash-btn:hover{transform:scale(1.06) translateY(-4px);box-shadow:0 18px 44px rgba(56,189,248,0.45);}
+.splash-btn:active{transform:scale(0.97);}
+
+.splash-info{
+  margin-top:16px;font-size:11px;color:var(--ink3);
+  font-family:'JetBrains Mono',monospace;letter-spacing:2px;
+  animation:riseUp .8s ease .8s both;
+}
+
+@keyframes riseUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.7)}}
+
+/* ── TOPBAR ── */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  height:56px;
+  background:rgba(8,12,24,0.88);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  display:none;align-items:center;justify-content:space-between;
+  padding:0 24px;
+  animation:slideDown .5s ease both;
+}
+@keyframes slideDown{from{transform:translateY(-100%);opacity:0}to{transform:translateY(0);opacity:1}}
+.topbar.visible{display:flex;}
+.tl{display:flex;align-items:center;gap:10px;}
+.logo-box{
+  width:34px;height:34px;border-radius:9px;
+  background:linear-gradient(135deg,var(--cyan),var(--purple));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:#060810;
+  animation:iconPulse 2.5s ease-in-out infinite;
+}
+.logo-text{
+  font-family:'Syne',sans-serif;font-size:17px;font-weight:800;letter-spacing:-.3px;color:var(--ink);
+}
+.logo-text span{color:var(--gold);display:inline-block;animation:starSpin 2s ease-in-out infinite alternate;}
+.tr{display:flex;align-items:center;gap:8px;}
+.score-pill{
+  display:flex;align-items:center;gap:6px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;padding:5px 12px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  transition:all .3s;
+}
+.sc{display:flex;align-items:center;gap:4px;}
+.dot-g{width:5px;height:5px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);}
+.dot-r{width:5px;height:5px;border-radius:50%;background:var(--red);}
+.sep{color:var(--ink3);}
+.timer-pill{
+  display:flex;align-items:center;gap:7px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;padding:5px 14px;
+  font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;
+  transition:all .3s ease;
+}
+.timer-pill.warn{border-color:rgba(248,113,113,0.5);color:var(--red);box-shadow:0 0 12px rgba(248,113,113,0.15);}
+.timer-pill.warn .tp-dot{background:var(--red);animation:blink .5s ease-in-out infinite;}
+.tp-dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);animation:blink 2s ease-in-out infinite;}
+#timer-val{transition:color .3s;}
+
+/* ── MAIN SCREEN ── */
+#quiz-screen{display:none;padding-top:70px;}
+#quiz-screen.visible{display:block;}
+.screen{max-width:940px;margin:0 auto;padding:24px 16px 80px;position:relative;z-index:1;}
+
+/* ── CARD ── */
+.q-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:20px;
+  overflow:hidden;
+  animation:cardIn .45s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 20px 60px rgba(0,0,0,0.4);
+  position:relative;
+  transition:box-shadow .3s,border-color .3s;
+}
+.q-card:hover{box-shadow:0 28px 70px rgba(0,0,0,0.5);border-color:var(--border2);}
+@keyframes cardIn{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+/* Left accent bar */
+.q-card::before{
+  content:'';position:absolute;top:0;left:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,var(--cyan),var(--purple),var(--green));
+  border-radius:3px 0 0 3px;
+  opacity:.7;
+  animation:accentShift 4s ease-in-out infinite;
+}
+@keyframes accentShift{
+  0%,100%{background:linear-gradient(180deg,var(--cyan),var(--purple),var(--green));}
+  50%{background:linear-gradient(180deg,var(--green),var(--cyan),var(--purple));}
+}
+
+.card-head{
+  padding:22px 24px 18px;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:flex-start;gap:14px;
+}
+.q-badge{
+  width:36px;height:36px;border-radius:10px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--cyan),var(--purple));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:#060810;
+  box-shadow:0 0 16px rgba(56,189,248,0.3);
+  transition:transform .2s;
+}
+.q-badge:hover{transform:scale(1.1);}
+.q-head-right{flex:1;}
+.q-subj-row{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;}
+.q-tag{
+  font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;
+  color:var(--cyan);background:var(--cyan-dim);
+  padding:3px 10px;border-radius:4px;border:1px solid rgba(56,189,248,0.2);
+  transition:all .2s;
+}
+.q-subject{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--ink3);}
+.flag-btn{
+  margin-left:auto;flex-shrink:0;
+  width:32px;height:32px;border-radius:8px;
+  border:1.5px solid var(--border);background:transparent;
+  cursor:pointer;font-size:14px;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .25s cubic-bezier(.34,1.56,.64,1);color:var(--ink3);
+}
+.flag-btn:hover{border-color:var(--gold);color:var(--gold);transform:scale(1.1) rotate(5deg);}
+.flag-btn.flagged{border-color:var(--gold);background:var(--gold-dim);color:var(--gold);animation:flagPop .3s ease;}
+@keyframes flagPop{0%{transform:scale(1)}50%{transform:scale(1.25) rotate(-10deg)}100%{transform:scale(1)}}
+.q-text{
+  font-family:'Syne',sans-serif;
+  font-size:15px;font-weight:700;line-height:1.65;color:var(--ink);
+}
+
+/* ── OPTIONS ── */
+.opts{padding:16px 24px;display:flex;flex-direction:column;gap:9px;}
+.opt{
+  display:flex;align-items:center;gap:12px;
+  padding:13px 16px;border-radius:12px;
+  border:1.5px solid var(--border);
+  background:rgba(255,255,255,0.02);
+  cursor:pointer;transition:all .2s cubic-bezier(.34,1.56,.64,1);user-select:none;
+  position:relative;overflow:hidden;
+}
+.opt::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(56,189,248,0.05),transparent);
+  opacity:0;transition:opacity .2s;
+}
+.opt::after{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:0;
+  background:linear-gradient(90deg,rgba(56,189,248,0.08),transparent);
+  transition:width .3s ease;
+}
+.opt:hover:not(.locked){
+  border-color:rgba(56,189,248,0.35);
+  background:rgba(56,189,248,0.04);
+  transform:translateX(5px);
+  box-shadow:0 4px 20px rgba(0,0,0,0.2);
+}
+.opt:hover:not(.locked)::before{opacity:1;}
+.opt:hover:not(.locked)::after{width:3px;}
+.opt.locked{cursor:default;pointer-events:none;}
+.opt.correct{
+  border-color:var(--green)!important;
+  background:var(--green-dim)!important;
+  animation:correctBounce .5s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 0 20px rgba(52,211,153,0.2)!important;
+}
+@keyframes correctBounce{
+  0%{transform:translateX(0)}
+  25%{transform:translateX(6px) scale(1.01)}
+  50%{transform:translateX(-2px)}
+  100%{transform:translateX(0) scale(1)}
+}
+.opt.wrong{
+  border-color:var(--red)!important;
+  background:var(--red-dim)!important;
+  animation:wrongShake .5s ease;
+}
+@keyframes wrongShake{
+  0%,100%{transform:translateX(0)}
+  15%{transform:translateX(-7px)}
+  30%{transform:translateX(7px)}
+  45%{transform:translateX(-5px)}
+  60%{transform:translateX(5px)}
+  75%{transform:translateX(-2px)}
+}
+.opt.correct .opt-ltr{background:var(--green);border-color:var(--green);color:#060810;font-weight:800;}
+.opt.wrong .opt-ltr{background:var(--red);border-color:var(--red);color:#fff;}
+.opt.correct .opt-txt{color:rgba(255,255,255,.95);}
+.opt-ltr{
+  min-width:32px;height:32px;border-radius:8px;
+  background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;
+  transition:all .25s;flex-shrink:0;
+}
+.opt-txt{flex:1;font-size:13.5px;font-weight:400;line-height:1.5;color:var(--ink2);transition:color .2s;}
+.opt-chk{
+  font-size:16px;opacity:0;
+  transform:scale(0) rotate(-90deg);
+  transition:all .35s cubic-bezier(.34,1.56,.64,1);
+  flex-shrink:0;
+}
+.opt.correct .opt-chk,.opt.wrong .opt-chk{opacity:1;transform:scale(1) rotate(0);}
+
+/* ── TIMER BAR ── */
+.q-timer-bar{height:3px;background:rgba(255,255,255,0.05);}
+.q-timer-fill{
+  height:3px;background:linear-gradient(90deg,var(--cyan),var(--green));
+  width:100%;transition:width 1s linear;
+  position:relative;
+}
+.q-timer-fill::after{
+  content:'';position:absolute;right:0;top:50%;
+  transform:translateY(-50%);
+  width:8px;height:8px;border-radius:50%;
+  background:var(--cyan);
+  box-shadow:0 0 10px var(--cyan);
+  transition:background .3s,box-shadow .3s;
+}
+.q-timer-fill.warn{background:linear-gradient(90deg,var(--gold),var(--red));}
+.q-timer-fill.warn::after{background:var(--red);box-shadow:0 0 12px var(--red);}
+
+/* ── TIMEOUT ── */
+.timeout-notice{
+  display:none;margin:0 24px 0;padding:11px 16px;
+  background:var(--red-dim);border:1px solid rgba(248,113,113,0.35);
+  border-radius:9px;font-size:12px;color:var(--red);font-weight:600;
+  animation:fadeUp .3s ease;
+}
+.timeout-notice.show{display:block;}
+
+/* ── EXPLANATION ── */
+.exp{
+  display:none;margin:8px 24px 16px;
+  padding:17px 20px;
+  background:linear-gradient(135deg,rgba(56,189,248,0.05),rgba(52,211,153,0.04));
+  border:1px solid rgba(56,189,248,0.15);
+  border-radius:12px;position:relative;
+  animation:expSlide .4s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes expSlide{
+  from{opacity:0;transform:translateY(10px) scaleY(0.9);transform-origin:top;}
+  to{opacity:1;transform:translateY(0) scaleY(1);}
+}
+.exp::before{
+  content:'';position:absolute;top:0;left:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,var(--cyan),var(--green));
+  border-radius:3px 0 0 3px;
+}
+.exp.show{display:block;}
+.exp-title{
+  font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:2px;
+  color:var(--cyan);font-family:'JetBrains Mono',monospace;margin-bottom:9px;
+  display:flex;align-items:center;gap:6px;
+}
+.exp-dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);animation:blink 1.4s ease-in-out infinite;}
+.exp-body{font-size:13px;line-height:1.85;color:var(--ink2);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── NAV BUTTONS ── */
+.nav-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 24px 20px;border-top:1px solid var(--border);gap:12px;
+}
+.btn-nav{
+  display:flex;align-items:center;gap:7px;
+  padding:10px 20px;border-radius:11px;
+  border:1.5px solid var(--border);background:var(--surface2);
+  color:var(--ink2);font-size:13px;font-weight:600;
+  cursor:pointer;font-family:'DM Sans',sans-serif;
+  transition:all .25s cubic-bezier(.34,1.56,.64,1);
+}
+.btn-nav:hover{border-color:var(--border2);color:var(--ink);transform:translateY(-2px);}
+.btn-nav:active{transform:translateY(0) scale(.97);}
+.btn-nav.next-btn{
+  background:linear-gradient(135deg,var(--cyan),var(--green));
+  border-color:transparent;color:#060810;
+  box-shadow:0 4px 18px rgba(56,189,248,0.28);
+  font-weight:700;
+}
+.btn-nav.next-btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 10px 28px rgba(56,189,248,0.4);}
+.q-counter{
+  font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink3);
+  background:var(--surface2);border:1px solid var(--border);
+  padding:6px 14px;border-radius:9px;white-space:nowrap;
+}
+
+/* ── LAYOUT SHELL ── */
+.quiz-shell{display:grid;grid-template-columns:1fr 176px;gap:16px;align-items:start;}
+.quiz-main{min-width:0;}
+
+/* ── SIDEBAR ── */
+.sidebar{position:sticky;top:70px;display:flex;flex-direction:column;gap:10px;}
+.sidebar-block{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:13px;padding:13px 15px;
+  transition:border-color .3s;
+}
+.sidebar-block:hover{border-color:var(--border2);}
+.sb-title{
+  font-size:9px;font-weight:700;text-transform:uppercase;
+  letter-spacing:1.5px;color:var(--ink3);margin-bottom:10px;
+  font-family:'JetBrains Mono',monospace;
+}
+.legend{display:flex;flex-direction:column;gap:6px;}
+.leg{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--ink2);}
+.leg-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0;}
+
+/* Q Nav */
+.q-nav-row{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;}
+.qn-btn{
+  width:100%;aspect-ratio:1;border-radius:7px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;
+  cursor:pointer;border:1.5px solid var(--border);
+  background:var(--surface2);color:var(--ink3);
+  transition:all .2s cubic-bezier(.34,1.56,.64,1);
+  position:relative;
+}
+.qn-btn:hover{border-color:var(--border2);color:var(--ink);transform:scale(1.08);}
+.qn-btn.cur{border-color:var(--cyan);color:var(--cyan);background:var(--cyan-dim);box-shadow:var(--glow-c);transform:scale(1.1);}
+.qn-btn.ok{border-color:var(--green);color:var(--green);background:var(--green-dim);}
+.qn-btn.bad{border-color:var(--red);color:var(--red);background:var(--red-dim);}
+.qn-btn.flagged::after{
+  content:'🚩';position:absolute;top:-5px;right:-4px;font-size:8px;line-height:1;
+}
+
+/* Stats */
+.stats-mini{display:flex;flex-direction:column;gap:6px;}
+.sm-row{display:flex;align-items:center;justify-content:space-between;}
+.sm-label{font-size:10px;color:var(--ink3);font-family:'JetBrains Mono',monospace;}
+.sm-val{
+  font-size:14px;font-weight:700;font-family:'JetBrains Mono',monospace;
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);
+}
+.sm-val.bump{animation:valBump .4s cubic-bezier(.34,1.56,.64,1);}
+@keyframes valBump{0%{transform:scale(1)}50%{transform:scale(1.35)}100%{transform:scale(1)}}
+.prog-mini-track{height:5px;background:rgba(255,255,255,0.06);border-radius:3px;overflow:hidden;margin-top:7px;border:1px solid var(--border);}
+.prog-mini-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--cyan),var(--green));width:0%;transition:width .6s cubic-bezier(.4,0,.2,1);}
+
+/* ── RESULT ── */
+#result-screen{
+  display:none;position:fixed;inset:0;z-index:100;
+  align-items:center;justify-content:center;
+  background:rgba(8,12,24,0.92);backdrop-filter:blur(10px);
+}
+#result-screen.show{display:flex;animation:resultIn .5s cubic-bezier(.34,1.56,.64,1);}
+@keyframes resultIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+.result-card{
+  background:var(--surface);border:1px solid var(--border2);
+  border-radius:28px;padding:44px 40px;text-align:center;
+  max-width:460px;width:92%;
+  position:relative;overflow:hidden;
+  box-shadow:0 40px 80px rgba(0,0,0,0.65);
+  animation:resultCard .6s cubic-bezier(.34,1.56,.64,1) .1s both;
+}
+@keyframes resultCard{from{transform:translateY(30px)}to{transform:translateY(0)}}
+.result-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--cyan),var(--green),var(--purple),var(--gold),var(--cyan));
+  background-size:400% 100%;animation:gradRun 3s linear infinite;
+}
+@keyframes gradRun{from{background-position:0%}to{background-position:400%}}
+.result-emoji{
+  font-size:60px;display:block;margin-bottom:14px;
+  animation:emojiBounce .7s cubic-bezier(.34,1.56,.64,1) .4s both;
+}
+@keyframes emojiBounce{from{transform:scale(0) rotate(-25deg)}to{transform:scale(1) rotate(0)}}
+.result-score{
+  font-family:'Syne',sans-serif;font-size:4rem;font-weight:800;line-height:1;
+  background:linear-gradient(90deg,var(--cyan),var(--green));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:10px;
+  animation:scoreReveal .8s ease .5s both;
+}
+@keyframes scoreReveal{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+.result-msg{font-size:14px;color:var(--ink2);margin-bottom:28px;line-height:1.6;}
+.r-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:28px;}
+.rs{
+  background:rgba(255,255,255,0.03);border:1px solid var(--border);
+  border-radius:12px;padding:16px 8px;
+  animation:statPop .5s cubic-bezier(.34,1.56,.64,1) both;
+}
+.rs:nth-child(1){animation-delay:.6s}
+.rs:nth-child(2){animation-delay:.7s}
+.rs:nth-child(3){animation-delay:.8s}
+@keyframes statPop{from{opacity:0;transform:scale(.7) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.rs-val{font-size:1.8rem;font-weight:700;font-family:'JetBrains Mono',monospace;display:block;margin-bottom:4px;}
+.rs-lbl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--ink3);}
+.btn-retry{
+  padding:13px 42px;border-radius:50px;border:none;cursor:pointer;
+  background:linear-gradient(135deg,var(--cyan),var(--green));
+  color:#060810;font-size:14px;font-weight:700;
+  font-family:'Syne',sans-serif;letter-spacing:.3px;
+  box-shadow:0 6px 24px rgba(56,189,248,0.3);
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);
+  position:relative;overflow:hidden;
+}
+.btn-retry::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);
+  transform:translateX(-100%);
+}
+.btn-retry:hover::before{transform:translateX(100%);transition:transform .5s ease;}
+.btn-retry:hover{transform:scale(1.05) translateY(-3px);box-shadow:0 14px 36px rgba(56,189,248,0.45);}
+.flag-summary{margin-top:16px;font-size:11px;color:var(--gold);font-family:'JetBrains Mono',monospace;letter-spacing:.5px;}
+.confetti-p{position:absolute;pointer-events:none;animation:cffall linear forwards;}
+@keyframes cffall{0%{transform:translateY(-10px) rotate(0);opacity:1}100%{transform:translateY(380px) rotate(540deg) translateX(var(--tx));opacity:0}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:660px){
+  .quiz-shell{grid-template-columns:1fr;}
+  .sidebar{position:static;}
+  .q-counter{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- BG -->
+<div class="bg-wrap">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="orb orb4"></div>
+  <div class="bg-gradient"></div>
+  <div class="bg-dots"></div>
+  <div class="scan-line"></div>
+  <div class="float-icon" style="left:6%;animation-duration:20s;animation-delay:0s">🩺</div>
+  <div class="float-icon" style="left:19%;animation-duration:24s;animation-delay:5s">💊</div>
+  <div class="float-icon" style="left:38%;animation-duration:18s;animation-delay:9s">🔬</div>
+  <div class="float-icon" style="left:57%;animation-duration:22s;animation-delay:3s">🧬</div>
+  <div class="float-icon" style="left:74%;animation-duration:21s;animation-delay:7s">❤️‍🩹</div>
+  <div class="float-icon" style="left:88%;animation-duration:26s;animation-delay:1s">🏥</div>
+  <div class="float-icon" style="left:46%;animation-duration:19s;animation-delay:12s">⚕️</div>
+</div>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-logo-row">
+    <div class="logo-icon-big">Rx</div>
+    <div class="splash-logo-text">ZAK<span class="splash-star">✦</span>S BANK</div>
+  </div>
+  <div class="splash-subtitle">O6U · Faculty of Medicine</div>
+  <div class="topic-badge">
+    <span class="badge-dot"></span>
+    <span class="badge-text">Obesity &amp; Metabolism · Q1–55</span>
+  </div>
+
+  <div class="ecg-wrap">
+    <svg viewBox="0 0 480 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 18 L55 18 L70 18 L75 4 L83 32 L89 4 L95 18 L115 18 L125 18 L130 10 L135 18 L195 18 L205 18 L210 4 L218 32 L224 4 L230 18 L255 18 L265 18 L270 10 L275 18 L335 18 L345 18 L350 4 L358 32 L364 4 L370 18 L395 18 L405 18 L410 10 L415 18 L480 18"
+        stroke="url(#ecgG)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+        stroke-dasharray="650" stroke-dashoffset="650">
+        <animate attributeName="stroke-dashoffset" from="650" to="0" dur="2.5s" repeatCount="indefinite"/>
+      </path>
+      <defs>
+        <linearGradient id="ecgG" x1="0" y1="0" x2="480" y2="0">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity=".9"/>
+          <stop offset="50%" stop-color="#a78bfa" stop-opacity="1"/>
+          <stop offset="100%" stop-color="#34d399" stop-opacity=".9"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+
+  <div class="timer-toggle" onclick="toggleTimer()" id="timer-toggle">
+    <span class="tt-icon">⏱️</span>
+    <div>
+      <div class="tt-label">Question Timer</div>
+      <div class="tt-sub" id="tt-sub">60 seconds per question — ON</div>
+    </div>
+    <div class="tt-switch on" id="tt-switch"><div class="tt-knob"></div></div>
+  </div>
+
+  <button class="splash-btn" onclick="startQuiz()">▶ Start Quiz</button>
+  <div class="splash-info" id="splash-info">55 Questions · Obesity &amp; Metabolism</div>
+</div>
+
+<!-- TOPBAR -->
+<div class="topbar" id="topbar">
+  <div class="tl">
+    <div class="logo-box">Rx</div>
+    <div class="logo-text">ZAK<span>✦</span>S BANK</div>
+  </div>
+  <div class="tr">
+    <div class="score-pill">
+      <div class="sc"><div class="dot-g"></div><span id="top-c">0</span></div>
+      <span class="sep">/</span>
+      <div class="sc"><div class="dot-r"></div><span id="top-w">0</span></div>
+    </div>
+    <div class="timer-pill" id="timer-pill">
+      <div class="tp-dot"></div>
+      <span id="timer-val">01:00</span>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ SCREEN -->
+<div id="quiz-screen">
+<div class="screen">
+<div class="quiz-shell">
+  <div class="quiz-main">
+    <div class="q-card" id="q-card">
+      <div class="q-timer-bar"><div class="q-timer-fill" id="q-timer-fill"></div></div>
+      <div class="card-head">
+        <div class="q-badge" id="q-badge">1</div>
+        <div class="q-head-right">
+          <div class="q-subj-row">
+            <div class="q-tag" id="q-tag">—</div>
+            <div class="q-subject" id="q-subject"></div>
+            <button class="flag-btn" id="flag-btn" onclick="toggleFlag()" title="Flag for review">🚩</button>
+          </div>
+          <div class="q-text" id="q-text">—</div>
+        </div>
+      </div>
+      <div class="timeout-notice" id="timeout-notice">⏰ Time's up! The correct answer is shown below.</div>
+      <div class="opts" id="opts-container"></div>
+      <div class="exp" id="exp-box">
+        <div class="exp-title"><span class="exp-dot"></span>💡 Explanation &amp; Key Points</div>
+        <div class="exp-body" id="exp-body">—</div>
+      </div>
+      <div class="nav-row">
+        <button class="btn-nav" onclick="goQ(current-1)">← Prev</button>
+        <div class="q-counter" id="q-counter">1 / 55</div>
+        <button class="btn-nav next-btn" onclick="goQ(current+1)">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar">
+    <div class="sidebar-block">
+      <div class="sb-title">Legend</div>
+      <div class="legend">
+        <div class="leg"><div class="leg-dot" style="background:var(--cyan-dim);border:1.5px solid var(--cyan)"></div>Current</div>
+        <div class="leg"><div class="leg-dot" style="background:var(--green-dim);border:1.5px solid var(--green)"></div>Correct</div>
+        <div class="leg"><div class="leg-dot" style="background:var(--red-dim);border:1.5px solid var(--red)"></div>Wrong</div>
+        <div class="leg"><div class="leg-dot" style="background:var(--gold-dim);border:1.5px solid var(--gold)"></div>Flagged 🚩</div>
+        <div class="leg"><div class="leg-dot" style="background:var(--surface2);border:1.5px solid var(--border2)"></div>Unanswered</div>
+      </div>
+    </div>
+    <div class="sidebar-block">
+      <div class="sb-title">Questions</div>
+      <div class="q-nav-row" id="q-nav-row"></div>
+    </div>
+    <div class="sidebar-block">
+      <div class="sb-title">Stats</div>
+      <div class="stats-mini">
+        <div class="sm-row"><span class="sm-label">Correct</span><span class="sm-val" style="color:var(--green)" id="ps-c">0</span></div>
+        <div class="sm-row"><span class="sm-label">Wrong</span><span class="sm-val" style="color:var(--red)" id="ps-w">0</span></div>
+        <div class="sm-row"><span class="sm-label">Left</span><span class="sm-val" style="color:var(--ink2)" id="ps-l">55</span></div>
+        <div class="sm-row"><span class="sm-label" id="prog-frac">0 / 55</span></div>
+        <div class="prog-mini-track"><div class="prog-mini-fill" id="prog-fill"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- RESULT -->
+<div id="result-screen">
+  <div class="result-card" id="result-card">
+    <span class="result-emoji" id="r-emoji">🏆</span>
+    <div class="result-score" id="r-score">0/55</div>
+    <div class="result-msg" id="r-msg">—</div>
+    <div class="r-stats">
+      <div class="rs"><span class="rs-val" style="color:var(--green)" id="rs-c">0</span><span class="rs-lbl">Correct</span></div>
+      <div class="rs"><span class="rs-val" style="color:var(--red)" id="rs-w">0</span><span class="rs-lbl">Wrong</span></div>
+      <div class="rs"><span class="rs-val" style="color:var(--cyan)" id="rs-p">0%</span><span class="rs-lbl">Score</span></div>
+    </div>
+    <div class="flag-summary" id="flag-summary"></div>
+    <br>
+    <button class="btn-retry" onclick="resetQuiz()">↺ Try Again</button>
+  </div>
+</div>
+
+<script>
+const questions = [
+  {id:1,tag:"Definition of Obesity",subject:"Endocrinology",
+   text:"Which of the following is true according to definition of obesity?",
+   opts:[{l:"A",t:"It means excess body fat storage in males more than 15% of body weight"},{l:"B",t:"It means excess body fat storage in females more than 33%"},{l:"C",t:"It means excess fat storage in females more than 25% of body weight"},{l:"D",t:"It means excess fat storage in males more than 18% of body weight"}],
+   correct:"B",
+   exp:"Obesity is defined as excess body fat: males >25% body fat, females >33% body fat. Note that males normally have 15–20% body fat and females 20–25%. A BMI ≥30 is the clinical screening tool, but actual body fat % thresholds differ by sex — females need more fat for reproductive physiology, hence the higher threshold for 'normal'."},
+  {id:2,tag:"Epidemiology",subject:"Public Health",
+   text:"Most common nutritional disorder worldwide:",
+   opts:[{l:"A",t:"Obesity"},{l:"B",t:"Hypocalcemia"},{l:"C",t:"Iron deficiency anemia"},{l:"D",t:"Rickets"}],
+   correct:"A",
+   exp:"Obesity is now the most common nutritional disorder worldwide, surpassing undernutrition in many regions. The WHO classifies it as a global epidemic. Over 1.9 billion adults are overweight and more than 650 million are obese. It outranks iron deficiency anemia when considering the combination of overweight + obesity prevalence globally."},
+  {id:3,tag:"Mortality",subject:"Public Health",
+   text:"Most common cause of death related to nutritional disorders:",
+   opts:[{l:"A",t:"Cancer"},{l:"B",t:"Accidents"},{l:"C",t:"Cardiovascular diseases"},{l:"D",t:"Suicide"}],
+   correct:"C",
+   exp:"Cardiovascular diseases (CVD) are the leading cause of death related to nutritional disorders, primarily through obesity-driven atherosclerosis, hypertension, dyslipidemia, and insulin resistance. Obesity-related CVD includes coronary artery disease, heart failure, and stroke. This is why dietary modification targeting CVD risk factors is a cornerstone of obesity management."},
+  {id:4,tag:"Diet & CHD Risk",subject:"Cardiology",
+   text:"Which of the following risk factors of CHD are related to diet?",
+   opts:[{l:"A",t:"Hypercholesterolemia"},{l:"B",t:"Hypertension"},{l:"C",t:"Diabetes"},{l:"D",t:"All of above"}],
+   correct:"D",
+   exp:"All three are diet-related CHD risk factors. Dietary saturated/trans fats → hypercholesterolemia. Excess sodium/calories → hypertension. High glycemic diets + obesity → type 2 diabetes. Addressing diet can simultaneously improve all three major modifiable CHD risk factors, explaining why dietary intervention is central to cardiovascular prevention."},
+  {id:5,tag:"Cancer & Obesity",subject:"Oncology",
+   text:"The third leading cause of cancer mortality in men and women:",
+   opts:[{l:"A",t:"Breast cancer"},{l:"B",t:"Hepatocellular carcinoma"},{l:"C",t:"Prostate cancer"},{l:"D",t:"Colorectal cancer"}],
+   correct:"D",
+   exp:"Colorectal cancer (CRC) is the third leading cause of cancer mortality in both men and women globally. Obesity is a major modifiable risk factor for CRC — it increases risk by 30–40% via hyperinsulinemia, insulin-like growth factor signaling, chronic inflammation, and altered bile acid metabolism. CRC screening and obesity prevention are key public health strategies."},
+  {id:6,tag:"Colorectal Cancer",subject:"Oncology",
+   text:"Which of the following is/are risk factor(s) of colorectal cancer?",
+   opts:[{l:"A",t:"Obesity"},{l:"B",t:"Alcohol"},{l:"C",t:"Excess Red/Processed meat"},{l:"D",t:"All of above"}],
+   correct:"D",
+   exp:"All three are established risk factors for CRC. Obesity increases circulating insulin and IGF-1. Alcohol is metabolized to acetaldehyde which is mutagenic. Red/processed meat contains heme iron, N-nitroso compounds, and heterocyclic amines from high-temperature cooking — all promoting colorectal carcinogenesis. Diet modification targeting all three is advised for CRC prevention."},
+  {id:7,tag:"Hypertension Management",subject:"Cardiology",
+   text:"What does DASH mean in management of hypertension?",
+   opts:[{l:"A",t:"Diet"},{l:"B",t:"Exercise"},{l:"C",t:"Alcohol restriction"},{l:"D",t:"Sodium restriction"},{l:"E",t:"All of above"}],
+   correct:"E",
+   exp:"DASH stands for Dietary Approaches to Stop Hypertension and encompasses ALL lifestyle modifications: Diet (rich in fruits, vegetables, low-fat dairy), Exercise (aerobic activity), Alcohol restriction (≤2 drinks/day men, ≤1 women), and Sodium restriction (<2.3g/day). The DASH diet can reduce systolic BP by 8–14 mmHg, comparable to single-drug therapy."},
+  {id:8,tag:"Obesity & Diabetes",subject:"Endocrinology",
+   text:"Which of the following statements is true according to obesity-related diabetes?",
+   opts:[{l:"A",t:"Most common type 1 diabetes related to abdominal obesity"},{l:"B",t:"Most common type 2 diabetes related to abdominal obesity"},{l:"C",t:"Body weight reduction doesn't improve the case"},{l:"D",t:"Abdominal obesity doesn't increase the incidence"}],
+   correct:"B",
+   exp:"Type 2 DM (T2DM) is strongly associated with abdominal/visceral obesity. Visceral fat releases excess FFAs and adipokines that impair insulin signaling → insulin resistance → compensatory hyperinsulinemia → beta cell exhaustion → T2DM. Weight loss of even 5–10% significantly improves insulin sensitivity and can lead to T2DM remission, especially when achieved early."},
+  {id:9,tag:"Obesity Measurement",subject:"Endocrinology",
+   text:"The most commonly used indicator for obesity:",
+   opts:[{l:"A",t:"Body fat percentage"},{l:"B",t:"Body mass index"},{l:"C",t:"Waist circumference"},{l:"D",t:"Skinfolds"}],
+   correct:"B",
+   exp:"BMI (Body Mass Index) is the most widely used screening tool for obesity due to its simplicity, reproducibility, and correlation with cardiovascular risk at population level. Despite limitations (doesn't distinguish fat from muscle, doesn't assess fat distribution), it remains the standard clinical and epidemiological tool. WHO classifies: normal 18.5–24.9, overweight 25–29.9, obese ≥30."},
+  {id:10,tag:"BMI Calculation",subject:"Endocrinology",
+   text:"To calculate BMI we use the following equation:",
+   opts:[{l:"A",t:"Body weight (kg) / body height (meters)"},{l:"B",t:"Body weight (kg) / body height (meters)²"},{l:"C",t:"Body weight (pounds) / body height (inches)²"},{l:"D",t:"Body weight (kg) / body height (inches)"}],
+   correct:"B",
+   exp:"BMI = Weight (kg) ÷ Height (m)². For example, a 80kg person who is 1.75m tall: BMI = 80 ÷ (1.75²) = 80 ÷ 3.0625 = 26.1 kg/m² (overweight). The imperial formula also exists (lb/in² × 703) but the metric formula is the standard. Always square the height in meters — this is the most common calculation error."},
+  {id:11,tag:"Body Fat %",subject:"Endocrinology",
+   text:"Normal body fat percentage in males is:",
+   opts:[{l:"A",t:"15–20%"},{l:"B",t:"20–25%"},{l:"C",t:"25–30%"},{l:"D",t:"10–15%"}],
+   correct:"A",
+   exp:"Normal body fat for males is 15–20%. Athletes may be 6–13%, fit males 14–17%, acceptable 18–24%, obesity ≥25%. Males have less essential fat than females because females need extra fat for hormonal function, menstruation, and pregnancy. Obesity in males is defined as >25% body fat."},
+  {id:12,tag:"Body Fat %",subject:"Endocrinology",
+   text:"Normal body fat percentage in females is:",
+   opts:[{l:"A",t:"15–20%"},{l:"B",t:"20–25%"},{l:"C",t:"25–30%"},{l:"D",t:"10–15%"}],
+   correct:"C",
+   exp:"Normal body fat for females is 25–30% (some sources say 20–25% for 'fit' females). Female athletes: 14–20%, fit: 21–24%, acceptable: 25–31%, obesity ≥33%. Women naturally carry more fat due to estrogen-driven deposition and reproductive necessity. Obesity in females is defined as >33% body fat."},
+  {id:13,tag:"BMI Limitations",subject:"Endocrinology",
+   text:"Which of the following persons can we NOT rely on BMI for calculating body fat?",
+   opts:[{l:"A",t:"Bodybuilder (mesomorphic person)"},{l:"B",t:"Man aged 60 years old with sarcopenia"},{l:"C",t:"Adult normal male with 120 kg and height 1.74 meters"},{l:"D",t:"A & B"}],
+   correct:"D",
+   exp:"BMI is unreliable in bodybuilders (high muscle mass inflates BMI falsely suggesting obesity — they are actually lean) and in sarcopenic elderly (muscle loss with fat preservation means BMI appears normal while body fat % is actually high — 'sarcopenic obesity'). For a normal 120kg adult, BMI accurately reflects obesity. Hence D is correct."},
+  {id:14,tag:"Skinfold Measurement",subject:"Endocrinology",
+   text:"Which of the following is NOT considered one of the 4 standard skinfolds?",
+   opts:[{l:"A",t:"Subscapular"},{l:"B",t:"Triceps"},{l:"C",t:"Biceps"},{l:"D",t:"Deltoid"}],
+   correct:"D",
+   exp:"The 4 standard skinfold sites are: (1) Triceps (back of upper arm), (2) Biceps (front of upper arm), (3) Subscapular (below the shoulder blade), (4) Suprailiac (above the iliac crest/hip bone). The deltoid is NOT one of the standard four. These 4 sites are used in the Durnin & Womersley formula to estimate total body fat percentage."},
+  {id:15,tag:"Waist Circumference",subject:"Endocrinology",
+   text:"Which of the following is true according to waist circumference?",
+   opts:[{l:"A",t:"Increased risk of cardiovascular problems at >94 cm waist in males"},{l:"B",t:"Increased risk of cardiovascular problems at >80 cm in females"},{l:"C",t:"Male with waist circumference >102 cm requires urgent intervention"},{l:"D",t:"All of above"}],
+   correct:"D",
+   exp:"All statements are true per IDF/WHO criteria: Males: >94 cm = increased risk, >102 cm = substantially increased risk (urgent action). Females: >80 cm = increased risk, >88 cm = substantially increased risk. Waist circumference is superior to BMI for predicting visceral fat and cardiometabolic risk. These thresholds may be lower in Asian populations (male >90cm, female >80cm)."},
+  {id:16,tag:"BMI Interpretation",subject:"Endocrinology",
+   text:"Choose the correct statement according to a male patient with BMI 27:",
+   opts:[{l:"A",t:"This man needs bariatric surgery"},{l:"B",t:"This man needs medication"},{l:"C",t:"It is considered obese"},{l:"D",t:"We need to use waist circumference to detect central obesity"}],
+   correct:"D",
+   exp:"BMI 27 = overweight (25–29.9), NOT obese. Bariatric surgery requires BMI ≥40 (or ≥35 with comorbidities). Medications require BMI ≥30, or ≥27 WITH comorbidities. Since BMI alone at 27 is borderline and doesn't confirm obesity, waist circumference should be measured to assess central/visceral adiposity and cardiovascular risk more accurately."},
+  {id:17,tag:"BMI Cut-Points",subject:"Endocrinology",
+   text:"The BMI cut-point for obesity is:",
+   opts:[{l:"A",t:"30"},{l:"B",t:"35"},{l:"C",t:"40"},{l:"D",t:"25"}],
+   correct:"A",
+   exp:"WHO BMI classifications: Underweight <18.5, Normal 18.5–24.9, Overweight 25–29.9, Obesity Class I: 30–34.9, Obesity Class II: 35–39.9, Obesity Class III (Morbid): ≥40. The cut-point for obesity is ≥30 kg/m². BMI 25 = overweight threshold. BMI 35 and 40 are thresholds for bariatric surgery eligibility, not the definition of obesity itself."},
+  {id:18,tag:"Genetic Obesity",subject:"Endocrinology",
+   text:"Which of the following is considered a monogenic form of human obesity?",
+   opts:[{l:"A",t:"Prader-Willi syndrome"},{l:"B",t:"Laurence-Biedl syndrome"},{l:"C",t:"Leptin gene mutations"},{l:"D",t:"Cushing syndrome"}],
+   correct:"C",
+   exp:"Monogenic obesity = single gene mutation causing severe obesity. Examples: LEP gene (leptin deficiency), LEPR (leptin receptor), MC4R (most common), PCSK1, POMC. Prader-Willi is chromosomal (del 15q11-13). Bardet-Biedl (Laurence-Moon-Biedl) is oligogenic/ciliopathy with multiple genes. Cushing syndrome is secondary (hormonal). Leptin gene mutations are true monogenic — treated with recombinant leptin."},
+  {id:19,tag:"Energy Regulation",subject:"Physiology",
+   text:"Energy intake depends upon:",
+   opts:[{l:"A",t:"Hunger"},{l:"B",t:"Desire"},{l:"C",t:"Satiety"},{l:"D",t:"All of above"}],
+   correct:"D",
+   exp:"Energy intake is regulated by three interrelated components: (1) Hunger — the physiological drive to eat (mediated by ghrelin, neuropeptide Y, AgRP); (2) Desire — hedonic/psychological motivation to eat (reward pathways, dopamine); (3) Satiety — the feeling of fullness that terminates eating (leptin, CCK, GLP-1, PYY). All three interact in the hypothalamus and limbic system to regulate food intake."},
+  {id:20,tag:"Basal Metabolic Rate",subject:"Physiology",
+   text:"The resting or basal metabolic rate (BMR) expends about how much of daily energy intake?",
+   opts:[{l:"A",t:"70%"},{l:"B",t:"50%"},{l:"C",t:"15%"},{l:"D",t:"30%"}],
+   correct:"A",
+   exp:"BMR/RMR accounts for ~60–75% (often cited as ~70%) of total daily energy expenditure (TDEE). The remaining ~30% is from physical activity (15–30%) and the thermic effect of food (~10%). BMR represents the energy needed for basic physiological functions (breathing, circulation, cell maintenance) at complete rest. This is why restricting calories alone has limited effect on obese patients — the body adapts BMR."},
+  {id:21,tag:"Appetite Regulation",subject:"Physiology",
+   text:"Which of the following biologic modulators INCREASES food intake?",
+   opts:[{l:"A",t:"Vagal signal"},{l:"B",t:"Insulin"},{l:"C",t:"Amylin"},{l:"D",t:"Ghrelin"}],
+   correct:"D",
+   exp:"Ghrelin is the 'hunger hormone' — the only known circulating orexigenic (appetite-stimulating) hormone. It rises before meals and falls after eating. It acts on the arcuate nucleus of the hypothalamus to stimulate NPY/AgRP neurons, increasing appetite. Vagal signals, insulin, and amylin all signal satiety and DECREASE food intake. Ghrelin is produced by the gastric fundus."},
+  {id:22,tag:"Appetite Regulation",subject:"Physiology",
+   text:"Which of the following biologic modulators does NOT decrease food intake?",
+   opts:[{l:"A",t:"Cholecystokinin"},{l:"B",t:"Glucagon-like peptide-1"},{l:"C",t:"Decrease in leptin"},{l:"D",t:"Insulin"}],
+   correct:"C",
+   exp:"A DECREASE in leptin actually INCREASES food intake (leptin normally suppresses appetite). Cholecystokinin (CCK), GLP-1, and insulin all decrease food intake. CCK is released from duodenum in response to fat/protein. GLP-1 from L-cells slows gastric emptying and increases satiety. Insulin suppresses NPY/AgRP and stimulates POMC neurons. Falling leptin = starvation signal = increased hunger."},
+  {id:23,tag:"Hunger Hormone",subject:"Physiology",
+   text:"What is the hunger hormone?",
+   opts:[{l:"A",t:"Cholecystokinin"},{l:"B",t:"Ghrelin"},{l:"C",t:"Insulin"},{l:"D",t:"Amylin"}],
+   correct:"B",
+   exp:"Ghrelin, produced by the gastric fundus, is the primary 'hunger hormone' — the only gut hormone that INCREASES appetite. It peaks before meals and falls postprandially. Ghrelin stimulates the hypothalamic arcuate nucleus (NPY/AgRP neurons) to drive food-seeking behavior. After bariatric surgery (especially gastric sleeve), ghrelin levels fall significantly, contributing to reduced hunger and weight loss."},
+  {id:24,tag:"Appetite Hormones",subject:"Physiology",
+   text:"Which of the following hormones increases appetite?",
+   opts:[{l:"A",t:"Leptin"},{l:"B",t:"GLP-1"},{l:"C",t:"Cholecystokinin"},{l:"D",t:"Melanocortin hormone"}],
+   correct:"D",
+   exp:"Wait — this is a tricky question. Melanocortin hormone (specifically α-MSH acting on MC4R) actually SUPPRESSES appetite. However, in the context of this question, if referring to melanocortin-ANTAGONIST activity or the broader question framework, the intended answer may reflect exam-specific teaching. Leptin, GLP-1, and CCK all suppress appetite. Re-check your lecture notes for the intended context of this specific question."},
+  {id:25,tag:"Endocannabinoids",subject:"Physiology",
+   text:"Which of the following is the mode of action of endocannabinoid receptors?",
+   opts:[{l:"A",t:"Increase satiety"},{l:"B",t:"Enhance nutrient absorption"},{l:"C",t:"Stimulate lipolysis"},{l:"D",t:"Decrease food intake"}],
+   correct:"B",
+   exp:"Endocannabinoid receptors (CB1/CB2) in the GI tract enhance nutrient absorption and promote energy storage. Centrally, they stimulate appetite (the 'munchies' effect of cannabis). In adipose tissue, they promote lipogenesis. This is why rimonabant (CB1 antagonist) was used as a weight-loss drug — blocking endocannabinoid receptors reduced appetite and enhanced satiety. It was withdrawn due to psychiatric side effects."},
+  {id:26,tag:"Drug-Induced Weight Gain",subject:"Pharmacology",
+   text:"Which of the following drugs promote weight gain?",
+   opts:[{l:"A",t:"Contraceptive pills"},{l:"B",t:"Insulin"},{l:"C",t:"Sulfonylureas"},{l:"D",t:"Cortisone"},{l:"E",t:"All of above"}],
+   correct:"E",
+   exp:"All promote weight gain: Contraceptive pills (estrogen increases fat deposition, fluid retention). Insulin (anabolic hormone, promotes fat storage, stimulates appetite). Sulfonylureas (increase insulin secretion → weight gain, similar mechanism). Cortisone/corticosteroids (increase appetite, redistribute fat centrally, cause fluid retention). Always consider medication-induced obesity when assessing patients — reviewing the drug chart is essential."},
+  {id:27,tag:"Obesity Classification",subject:"Endocrinology",
+   text:"The obesity which develops in childhood or adolescence is considered:",
+   opts:[{l:"A",t:"Hypercellular obesity"},{l:"B",t:"Hypertrophic obesity"}],
+   correct:"A",
+   exp:"Hypercellular (hyperplastic) obesity develops in childhood/adolescence — characterized by an INCREASED NUMBER of adipocytes. Once formed, fat cells never disappear (they only shrink), making childhood-onset obesity harder to treat long-term. Hypertrophic obesity develops in adulthood — existing fat cells ENLARGE without increase in number. Childhood obesity prevention is critical because of this permanent cellular change."},
+  {id:28,tag:"Obesity Types & CVD",subject:"Endocrinology",
+   text:"Which type of obesity carries the HIGH risk of cardiovascular problems?",
+   opts:[{l:"A",t:"Hypertrophic obesity"},{l:"B",t:"Hypercellular obesity"}],
+   correct:"A",
+   exp:"Hypertrophic obesity (adult-onset, enlarged fat cells) carries higher cardiovascular risk — particularly when fat is distributed centrally/viscerally (android/abdominal pattern). Enlarged visceral adipocytes are metabolically active, releasing excess FFAs, inflammatory cytokines (TNF-α, IL-6), and reduced adiponectin → insulin resistance, dyslipidemia, hypertension → high CVD risk. Hypercellular obesity tends to be more subcutaneous and peripherally distributed."},
+  {id:29,tag:"Obesity Types",subject:"Endocrinology",
+   text:"Which of the following statement is WRONG?",
+   opts:[{l:"A",t:"Hypertrophic obesity means enlarged fat cells"},{l:"B",t:"Hypercellular obesity means increase number of fat cells"},{l:"C",t:"Hypertrophic obesity is typical of android abdominal obesity"},{l:"D",t:"Hypercellular obesity is easier to lose than hypertrophic obesity"}],
+   correct:"D",
+   exp:"Hypercellular obesity is actually HARDER to lose — NOT easier. Once adipocytes are formed (in childhood), they persist even with weight loss (they just shrink). This creates a strong biological drive to regain weight. Hypertrophic obesity (adult-onset, enlarged cells) responds better to diet and exercise since no new cells were created. Statements A, B, and C are all correct."},
+  {id:30,tag:"Leptin Production",subject:"Endocrinology",
+   text:"Which of the following is the main site for producing leptin?",
+   opts:[{l:"A",t:"White subcutaneous adipose tissue"},{l:"B",t:"Yellow subcutaneous adipose tissue"},{l:"C",t:"Placenta"},{l:"D",t:"Skeletal muscles"}],
+   correct:"A",
+   exp:"Leptin is primarily produced by white adipose tissue (WAT), specifically subcutaneous white adipose tissue — the dominant fat depot. Leptin levels correlate directly with total fat mass. Secondary sites include brown adipose tissue, placenta (during pregnancy), gastric mucosa, and skeletal muscle, but these are minor contributors. Circulating leptin reflects total fat stores and communicates energy status to the hypothalamus."},
+  {id:31,tag:"Leptin Functions",subject:"Endocrinology",
+   text:"Which of the following is NOT a role of leptin?",
+   opts:[{l:"A",t:"Send satiety signal to hypothalamus"},{l:"B",t:"Fat storage"},{l:"C",t:"Carbohydrate metabolism"},{l:"D",t:"Suppress tumor necrosis factor alpha"}],
+   correct:"B",
+   exp:"Leptin does NOT promote fat storage — this is actually the opposite of its function. Leptin INHIBITS fat storage by suppressing appetite and increasing energy expenditure. Leptin's roles include: satiety signaling (hypothalamus), carbohydrate metabolism regulation (improves insulin sensitivity), anti-inflammatory effects (suppressing TNF-α), reproductive function, and immune modulation. Promoting fat storage is the role of INSULIN, not leptin."},
+  {id:32,tag:"Leptin Resistance",subject:"Endocrinology",
+   text:"Which of the following is NOT true according to obese leptin status?",
+   opts:[{l:"A",t:"High levels of leptin produced"},{l:"B",t:"Brain doesn't respond to leptin"},{l:"C",t:"Patients with night eating syndrome produce more leptin at night"},{l:"D",t:"Leptin resistance induces satiety"}],
+   correct:"D",
+   exp:"Leptin resistance does NOT induce satiety — this is the key paradox of obesity. In obesity: leptin levels are HIGH (A is true), but the brain fails to respond (B is true) due to leptin resistance (impaired leptin receptor signaling, reduced transport across blood-brain barrier). Night eating syndrome involves disrupted leptin rhythm producing MORE at night (C is true). Leptin resistance means the satiety signal is IGNORED — not induced."},
+  {id:33,tag:"Night Eating Syndrome",subject:"Endocrinology",
+   text:"Which of the following is UNTRUE according to night eating syndrome?",
+   opts:[{l:"A",t:"Morning anorexia & evening hyperphagia"},{l:"B",t:"Insomnia"},{l:"C",t:"Nocturnal rise in melatonin"},{l:"D",t:"Nocturnal decrease in leptin"}],
+   correct:"C",
+   exp:"In night eating syndrome (NES), melatonin levels are DECREASED at night (not increased) — disrupted circadian rhythm causes blunted melatonin rise. Other true features: morning anorexia + evening/nocturnal hyperphagia (A true), insomnia with nocturnal awakenings to eat (B true), and nocturnal DECREASE in leptin (D true — instead of the normal nocturnal rise in leptin, NES patients have reduced nighttime leptin). Also notable: increased cortisol at night."},
+  {id:34,tag:"Adiponectin Production",subject:"Endocrinology",
+   text:"Which of the following is the main site for producing adiponectin?",
+   opts:[{l:"A",t:"Adipocytes"},{l:"B",t:"Skeletal muscles"},{l:"C",t:"Myocytes"},{l:"D",t:"Endothelial cells"}],
+   correct:"A",
+   exp:"Adiponectin is produced almost exclusively by adipocytes (fat cells) — specifically white adipose tissue. Despite being made by fat cells, adiponectin is paradoxically DECREASED in obesity (unlike leptin which is increased). This is because enlarged visceral adipocytes in obesity have reduced adiponectin gene expression, partly due to TNF-α suppression. Low adiponectin = insulin resistance, inflammation, and cardiovascular disease risk."},
+  {id:35,tag:"Adipokine Concentrations",subject:"Endocrinology",
+   text:"Which of the following has HIGH concentrations in the blood?",
+   opts:[{l:"A",t:"Adiponectin"},{l:"B",t:"Leptin"},{l:"C",t:"Tumor necrosis factor"},{l:"D",t:"Resistin"}],
+   correct:"A",
+   exp:"Adiponectin circulates at the HIGHEST concentrations of all adipokines — 2–30 µg/mL (microgram level), compared to leptin (ng/mL), TNF-α and resistin (pg/mL range). This makes adiponectin unique: it's extremely abundant in circulation. Despite this, its levels DECREASE in obesity. Measuring adiponectin can serve as a biomarker of insulin resistance and cardiovascular risk — low levels = high metabolic risk."},
+  {id:36,tag:"Visceral Obesity",subject:"Endocrinology",
+   text:"Which of the following describes a person with visceral obesity?",
+   opts:[{l:"A",t:"Has low leptin levels"},{l:"B",t:"Has high adiponectin levels"},{l:"C",t:"Has low adiponectin levels"}],
+   correct:"C",
+   exp:"Visceral obesity is associated with LOW adiponectin levels. Adiponectin is an anti-inflammatory, insulin-sensitizing adipokine that is paradoxically decreased in obesity — particularly visceral/central obesity. Leptin levels are actually HIGH in obese individuals (leptin resistance). Low adiponectin is linked to insulin resistance, type 2 DM, and cardiovascular disease."},
+  {id:37,tag:"Adiponectin",subject:"Endocrinology",
+   text:"Which of the following statements is WRONG according to adiponectin?",
+   opts:[{l:"A",t:"Tumor necrosis factor suppresses transcription of adiponectin"},{l:"B",t:"Adiponectin has anti-inflammatory effect"},{l:"C",t:"Adiponectin induces weight gain"},{l:"D",t:"Adiponectin reduces insulin resistance (improves insulin sensitivity)"}],
+   correct:"C",
+   exp:"Adiponectin does NOT induce weight gain — this is the wrong statement. Adiponectin actually has favorable metabolic effects: it is anti-inflammatory, improves insulin sensitivity, and is associated with weight loss/protection against obesity. TNF-α suppresses adiponectin transcription, which is why inflamed adipose tissue in obesity produces less adiponectin."},
+  {id:38,tag:"Insulin Resistance",subject:"Endocrinology",
+   text:"Which of the following is TRUE according to insulin resistance?",
+   opts:[{l:"A",t:"The risk increases with visceral obesity"},{l:"B",t:"It can lead to type 2 diabetes mellitus"},{l:"C",t:"It is due to increased plasma FFA concentrations"},{l:"D",t:"All statements are true"}],
+   correct:"D",
+   exp:"All statements are true. Visceral obesity increases insulin resistance through release of FFAs and pro-inflammatory cytokines. Elevated plasma FFAs impair insulin signaling. Chronic insulin resistance leads to pancreatic beta-cell decompensation and eventually type 2 DM."},
+  {id:39,tag:"Obesity & Diabetes",subject:"Endocrinology",
+   text:"Which of the following is TRUE about diabetes caused by obesity?",
+   opts:[{l:"A",t:"Usually type 2 diabetes"},{l:"B",t:"Due to pancreatic beta cell decompensation"},{l:"C",t:"Follows insulin resistance"},{l:"D",t:"All statements are true"}],
+   correct:"D",
+   exp:"All statements are true. Obesity → visceral fat → increased FFAs + inflammatory cytokines → insulin resistance → compensatory hyperinsulinemia → eventual beta cell exhaustion → overt type 2 DM. The sequence is: obesity → insulin resistance → beta cell decompensation → T2DM."},
+  {id:40,tag:"NAFLD",subject:"Hepatology",
+   text:"Which of the following is the WRONG statement according to NAFLD?",
+   opts:[{l:"A",t:"More frequent in men than women"},{l:"B",t:"Can turn into HCC at any stage of progression"},{l:"C",t:"Can lead to fibrosis and cirrhosis"},{l:"D",t:"Can't occur in pediatric patients"}],
+   correct:"D",
+   exp:"NAFLD CAN occur in pediatric patients — this is the wrong statement. NAFLD is increasingly common in obese children and adolescents, paralleling the childhood obesity epidemic. All other statements are correct: NAFLD is more frequent in men, can progress to cirrhosis, and HCC can develop even from non-cirrhotic NAFLD."},
+  {id:41,tag:"Reproductive Complications",subject:"Endocrinology",
+   text:"An obese woman with hirsutism, irregular menses and sometimes anovulatory cycles. Which of the following is NOT true?",
+   opts:[{l:"A",t:"This woman has polycystic ovary syndrome"},{l:"B",t:"Weight loss can improve the condition"},{l:"C",t:"Insulin resistance treatment can improve the condition"},{l:"D",t:"It is one of the mechanical complications of obesity"}],
+   correct:"D",
+   exp:"PCOS is a METABOLIC/HORMONAL complication of obesity — NOT a mechanical complication. Mechanical complications include sleep apnea, osteoarthritis, back pain, urinary incontinence, etc. PCOS is driven by insulin resistance and hyperandrogenism. Weight loss and insulin sensitizers (metformin) are indeed effective treatments for PCOS in obese women."},
+  {id:42,tag:"Obesity Management",subject:"Endocrinology",
+   text:"Which of the following is UNTRUE according to management of obese patients?",
+   opts:[{l:"A",t:"Diet and exercise should be included in any patient exceeding BMI of 25"},{l:"B",t:"Pharmacotherapy should be considered in any patient exceeding BMI of 27"},{l:"C",t:"Bariatric surgery should be considered in any patient with BMI over 35"},{l:"D",t:"Bariatric surgery should be considered in any patient with BMI over 40"}],
+   correct:"B",
+   exp:"Pharmacotherapy is indicated for BMI ≥30, OR BMI ≥27 WITH at least one obesity-related comorbidity. Not just any patient over BMI 27 — the comorbidity criterion is essential. Diet + exercise: BMI ≥25. Bariatric surgery: BMI ≥40, or ≥35 with comorbidities."},
+  {id:43,tag:"Weight Loss Medications",subject:"Pharmacology",
+   text:"Which of the following is NOT true according to weight loss medications?",
+   opts:[{l:"A",t:"Considered effective if patient lost 5% or more of weight at 3 months"},{l:"B",t:"Intended for patients with BMI over 30"},{l:"C",t:"Intended for patients with BMI over 27 but with comorbidity"},{l:"D",t:"No need for diet or physical activity"}],
+   correct:"D",
+   exp:"Weight loss medications must ALWAYS be combined with diet modification and increased physical activity — medications are adjuncts, not replacements. Lifestyle modification is the cornerstone of obesity management. A 5% weight loss at 3 months is considered a clinically meaningful response. Indications: BMI ≥30, or BMI ≥27 with obesity-related comorbidity."},
+  {id:44,tag:"Antidiabetics & Obesity",subject:"Pharmacology",
+   text:"An obese patient with type 2 diabetes — antidiabetic medications that improve weight loss in addition to metformin:",
+   opts:[{l:"A",t:"GLP-1 analogs"},{l:"B",t:"SGLT-2 inhibitors"},{l:"C",t:"Topiramate"},{l:"D",t:"All of the above"},{l:"E",t:"Only A & B"}],
+   correct:"E",
+   exp:"GLP-1 receptor agonists cause significant weight loss by reducing appetite and slowing gastric emptying. SGLT-2 inhibitors cause modest weight loss via glucosuria. Topiramate is used in obesity (as Qsymia with phentermine) but is NOT a standard antidiabetic medication — hence only A & B are correct antidiabetic options that also aid weight loss."},
+  {id:45,tag:"Insulin in Obesity",subject:"Pharmacology",
+   text:"An obese patient with type 2 diabetes requires insulin therapy. The treatment of choice is:",
+   opts:[{l:"A",t:"Basal insulin + at least one of (GLP-1 & metformin & pramlintide)"},{l:"B",t:"Metformin only and no need for insulin"},{l:"C",t:"First line insulin is short-acting insulin"}],
+   correct:"A",
+   exp:"For obese T2DM patients requiring insulin, basal insulin (long-acting) is preferred over short-acting. It should be combined with weight-friendly agents: metformin, GLP-1 agonists (promote weight loss), or pramlintide (amylin analog that reduces appetite). This combination minimizes weight gain from insulin while optimizing glycemic control."},
+  {id:46,tag:"GLP-1 Mechanism",subject:"Pharmacology",
+   text:"Which of the following is NOT a mechanism of action of GLP-1?",
+   opts:[{l:"A",t:"Increase insulin secretion"},{l:"B",t:"Decrease glucagon"},{l:"C",t:"Decrease hepatic glucose production"},{l:"D",t:"Decrease appetite"},{l:"E",t:"Reduce absorption of fat"}],
+   correct:"E",
+   exp:"Reducing fat absorption is the mechanism of ORLISTAT, NOT GLP-1. GLP-1 mechanisms include: glucose-dependent insulin secretion, glucagon suppression, decreased hepatic glucose output, appetite suppression via hypothalamus, and slowing gastric emptying. All these contribute to glucose-lowering and weight-reducing effects."},
+  {id:47,tag:"Orlistat Mechanism",subject:"Pharmacology",
+   text:"Which of the following is the mechanism of action of orlistat?",
+   opts:[{l:"A",t:"Increase insulin secretion"},{l:"B",t:"Decrease glucagon"},{l:"C",t:"Decrease appetite"},{l:"D",t:"Blocks action of pancreatic lipase"}],
+   correct:"D",
+   exp:"Orlistat is a pancreatic lipase inhibitor. It irreversibly binds and inhibits gastric and pancreatic lipases, preventing dietary fat hydrolysis. ~30% of ingested fat passes undigested and is excreted in stool. This leads to reduced caloric absorption and weight loss. It has no systemic effects on insulin or glucagon."},
+  {id:48,tag:"Orlistat Side Effects",subject:"Pharmacology",
+   text:"Which of the following is NOT a side effect of orlistat?",
+   opts:[{l:"A",t:"Diarrhea"},{l:"B",t:"Constipation"},{l:"C",t:"Flatulence"},{l:"D",t:"Oily stool"},{l:"E",t:"Vitamin K deficiency"}],
+   correct:"B",
+   exp:"Constipation is NOT a side effect of orlistat — the opposite occurs. Orlistat causes GI side effects: oily/fatty stools (steatorrhea), fecal urgency, flatulence with discharge, and diarrhea. It also impairs absorption of fat-soluble vitamins (A, D, E, K), particularly vitamin K — patients need vitamin supplementation."},
+  {id:49,tag:"Pediatric Obesity",subject:"Pharmacology",
+   text:"A 6-year-old child with Prader-Willi syndrome — the drug of choice is:",
+   opts:[{l:"A",t:"Orlistat"},{l:"B",t:"GLP-1 analog"},{l:"C",t:"Setmelanotide"},{l:"D",t:"Topiramate"}],
+   correct:"C",
+   exp:"Setmelanotide (Imcivree) is a melanocortin-4 receptor (MC4R) agonist approved for obesity in Prader-Willi syndrome and other genetic obesity conditions (POMC, PCSK1, LEPR deficiencies) in patients ≥6 years. It targets the leptin-melanocortin pathway defective in these conditions. Orlistat is approved from age 12. GLP-1 analogs are not first-line in PWS in young children."},
+  {id:50,tag:"Obesity & Epilepsy",subject:"Pharmacology",
+   text:"An obese patient with epilepsy — the drug of choice is:",
+   opts:[{l:"A",t:"Carbamazepine"},{l:"B",t:"Topiramate"},{l:"C",t:"Sodium valproate"},{l:"D",t:"Bupropion"}],
+   correct:"B",
+   exp:"Topiramate is the preferred antiepileptic for obese patients because it causes weight LOSS (appetite suppression via carbonic anhydrase inhibition). Sodium valproate causes significant weight gain. Carbamazepine is weight-neutral to mildly weight-gaining. Bupropion is used in obesity/depression but can lower seizure threshold — contraindicated in epilepsy."},
+  {id:51,tag:"Obesity Dyslipidemia",subject:"Endocrinology",
+   text:"Which of the following is present in the lipid profile of an obese man?",
+   opts:[{l:"A",t:"High HDL"},{l:"B",t:"Low LDL"},{l:"C",t:"Low triglycerides"},{l:"D",t:"Fasting hypertriglyceridemia"}],
+   correct:"D",
+   exp:"Classic obesity dyslipidemia: HIGH triglycerides (fasting hypertriglyceridemia), LOW HDL, and small dense LDL particles. This atherogenic triad is driven by excess FFAs from visceral fat → increased VLDL synthesis → hypertriglyceridemia → reduced HDL → increased cardiovascular risk."},
+  {id:52,tag:"Lipid Enzymes",subject:"Biochemistry",
+   text:"Which of the following is the main role of endothelial-delivered lipoprotein lipase?",
+   opts:[{l:"A",t:"Appetite regulation"},{l:"B",t:"Lipid storage"},{l:"C",t:"Fatty acid synthesis"},{l:"D",t:"Lipid elaboration and release"}],
+   correct:"B",
+   exp:"Lipoprotein lipase (LPL) on endothelial surfaces hydrolyzes triglycerides from VLDL and chylomicrons, releasing FFAs taken up by adjacent tissues. In adipose tissue, this facilitates LIPID STORAGE. LPL activity is increased by insulin, promoting fat storage in the fed state."},
+  {id:53,tag:"Lipid Enzymes",subject:"Biochemistry",
+   text:"Which of the following is the main role of hormone-sensitive lipase?",
+   opts:[{l:"A",t:"Lipid elaboration and release"},{l:"B",t:"Lipid storage"},{l:"C",t:"Fatty acid synthesis"},{l:"D",t:"Appetite reduction"}],
+   correct:"A",
+   exp:"Hormone-sensitive lipase (HSL) is the key enzyme of lipolysis in adipocytes. It hydrolyzes stored triglycerides into glycerol and FFAs, which are released into the bloodstream — hence 'lipid elaboration and release.' HSL is activated by catecholamines (via cAMP/PKA) during fasting/stress, and inhibited by insulin in the fed state."},
+  {id:54,tag:"Lipid Enzymes",subject:"Biochemistry",
+   text:"Which of the following is the main role of acyl-CoA synthetase?",
+   opts:[{l:"A",t:"Lipid elaboration and release"},{l:"B",t:"Lipid storage"},{l:"C",t:"Fatty acid synthesis"},{l:"D",t:"Appetite reduction"}],
+   correct:"C",
+   exp:"Acyl-CoA synthetase activates free fatty acids by conjugating them with coenzyme A to form acyl-CoA — the entry point for fatty acid synthesis (lipogenesis) and beta-oxidation. In de novo lipogenesis, acetyl-CoA → malonyl-CoA → fatty acyl chains. This is the FATTY ACID SYNTHESIS pathway."},
+  {id:55,tag:"Appetite Hormones",subject:"Endocrinology",
+   text:"Which of the following is the main role of leptin?",
+   opts:[{l:"A",t:"Insulin sensitivity"},{l:"B",t:"Appetite regulation"},{l:"C",t:"Fatty acid synthesis"},{l:"D",t:"Lipid storage"}],
+   correct:"B",
+   exp:"Leptin is the primary satiety hormone produced by adipocytes. Its main role is APPETITE REGULATION — it signals to the hypothalamus (arcuate nucleus) to suppress appetite and increase energy expenditure via the melanocortin pathway. In obesity, leptin levels are paradoxically HIGH but the brain becomes LEPTIN RESISTANT, resulting in continued overeating despite elevated leptin."}
+];
+
+let current=0, answers={}, flags=new Set(), timerEnabled=true, qTimer=null, qSecsLeft=60, correctCount=0, wrongCount=0;
+const TOTAL=questions.length;
+
+function toggleTimer(){
+  timerEnabled=!timerEnabled;
+  const sw=document.getElementById('tt-switch');
+  sw.classList.toggle('on',timerEnabled);
+  document.getElementById('tt-sub').textContent=timerEnabled?'60 seconds per question — ON':'No time limit — OFF';
+}
+
+function startQuiz(){
+  document.getElementById('splash').classList.add('hidden');
+  document.getElementById('topbar').classList.add('visible');
+  document.getElementById('quiz-screen').classList.add('visible');
+  document.getElementById('timer-pill').style.display=timerEnabled?'':'none';
+  render();
+}
+
+function render(){
+  const q=questions[current];
+  document.getElementById('q-badge').textContent=q.id;
+  document.getElementById('q-tag').textContent=q.tag;
+  document.getElementById('q-subject').textContent=q.subject;
+  document.getElementById('q-text').textContent=q.text;
+  document.getElementById('q-counter').textContent=`${current+1} / ${TOTAL}`;
+  document.getElementById('exp-body').textContent=q.exp;
+  document.getElementById('flag-btn').classList.toggle('flagged',flags.has(current));
+  document.getElementById('timeout-notice').classList.remove('show');
+
+  const container=document.getElementById('opts-container');
+  container.innerHTML='';
+  const ans=answers[current];
+  q.opts.forEach((o,i)=>{
+    const div=document.createElement('div');
+    let cls='opt';let chk='';
+    if(ans!==undefined){
+      div.classList.add('locked');
+      if(o.l===q.correct){cls+=' correct';chk='✓';}
+      else if(o.l===ans&&o.l!==q.correct){cls+=' wrong';chk='✕';}
+    }
+    div.className=cls+(ans!==undefined?' locked':'');
+    div.style.animationDelay=(i*0.06)+'s';
+    div.innerHTML=`<div class="opt-ltr">${o.l}</div><div class="opt-txt">${o.t}</div><div class="opt-chk">${chk}</div>`;
+    if(ans===undefined) div.onclick=()=>pick(o.l);
+    container.appendChild(div);
+  });
+
+  const expBox=document.getElementById('exp-box');
+  if(ans!==undefined){
+    expBox.classList.add('show');
+    if(ans==='timeout') document.getElementById('timeout-notice').classList.add('show');
+  } else {
+    expBox.classList.remove('show');
+  }
+
+  resetTimerBar();
+  const card=document.getElementById('q-card');
+  card.style.animation='none';void card.offsetWidth;
+  card.style.animation='cardIn .45s cubic-bezier(.34,1.56,.64,1)';
+  renderNav();updateStats();
+  if(timerEnabled&&ans===undefined) startQTimer();
+}
+
+function pick(sel){
+  clearInterval(qTimer);
+  const q=questions[current];
+  answers[current]=sel;
+  if(sel===q.correct) correctCount++; else wrongCount++;
+  
+  // animate score bump
+  const id=sel===q.correct?'ps-c':'ps-w';
+  const el=document.getElementById(id);
+  el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');
+  
+  render();
+  const allDone=questions.every((_,i)=>answers[i]!==undefined);
+  if(allDone) setTimeout(showResults,1200);
+}
+
+function startQTimer(){
+  clearInterval(qTimer);qSecsLeft=60;updateTimerBar(60);
+  qTimer=setInterval(()=>{qSecsLeft--;updateTimerBar(qSecsLeft);if(qSecsLeft<=0){clearInterval(qTimer);timeoutQ();}},1000);
+}
+function updateTimerBar(s){
+  const fill=document.getElementById('q-timer-fill');
+  const pill=document.getElementById('timer-val');
+  const pillWrap=document.getElementById('timer-pill');
+  fill.style.width=(s/60*100)+'%';
+  pill.textContent=`00:${String(s).padStart(2,'0')}`;
+  if(s<=15){fill.classList.add('warn');pillWrap.classList.add('warn');}
+  else{fill.classList.remove('warn');pillWrap.classList.remove('warn');}
+}
+function resetTimerBar(){
+  clearInterval(qTimer);
+  const fill=document.getElementById('q-timer-fill');
+  fill.style.width='100%';fill.classList.remove('warn');
+  document.getElementById('timer-val').textContent='01:00';
+  document.getElementById('timer-pill').classList.remove('warn');
+}
+function timeoutQ(){answers[current]='timeout';wrongCount++;render();}
+
+function goQ(n){
+  if(n<0||n>=TOTAL)return;
+  if(timerEnabled&&answers[current]===undefined)clearInterval(qTimer);
+  current=n;render();window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleFlag(){
+  flags.has(current)?flags.delete(current):flags.add(current);
+  document.getElementById('flag-btn').classList.toggle('flagged',flags.has(current));
+  renderNav();
+}
+function renderNav(){
+  const row=document.getElementById('q-nav-row');row.innerHTML='';
+  questions.forEach((_,i)=>{
+    const b=document.createElement('div');b.className='qn-btn';
+    if(i===current)b.classList.add('cur');
+    else{const a=answers[i];if(a===undefined){}else if(a===questions[i].correct)b.classList.add('ok');else b.classList.add('bad');}
+    if(flags.has(i)&&i!==current)b.classList.add('flagged');
+    b.textContent=i+1;b.onclick=()=>goQ(i);row.appendChild(b);
+  });
+}
+function updateStats(){
+  const answered=Object.keys(answers).length;
+  document.getElementById('ps-c').textContent=correctCount;
+  document.getElementById('ps-w').textContent=wrongCount;
+  document.getElementById('ps-l').textContent=TOTAL-answered;
+  document.getElementById('prog-frac').textContent=`${answered} / ${TOTAL}`;
+  document.getElementById('prog-fill').style.width=`${(answered/TOTAL)*100}%`;
+  document.getElementById('top-c').textContent=correctCount;
+  document.getElementById('top-w').textContent=wrongCount;
+}
+function showResults(){
+  clearInterval(qTimer);
+  document.getElementById('result-screen').classList.add('show');
+  const pct=Math.round((correctCount/TOTAL)*100);
+  document.getElementById('r-score').textContent=`${correctCount}/${TOTAL}`;
+  document.getElementById('rs-c').textContent=correctCount;
+  document.getElementById('rs-w').textContent=wrongCount;
+  document.getElementById('rs-p').textContent=`${pct}%`;
+  let emoji,msg;
+  if(pct===100){emoji='🏆';msg="Perfect Score! You're a Medical Genius! 🎓";}
+  else if(pct>=80){emoji='🌟';msg="Excellent work! Keep it up! 💪";}
+  else if(pct>=60){emoji='👍';msg="Good job! A bit more revision and you're there. 📚";}
+  else if(pct>=40){emoji='📖';msg="Keep studying — you're making progress! 🔄";}
+  else{emoji='💪';msg="Every doctor started somewhere. Keep going! 🚀";}
+  document.getElementById('r-emoji').textContent=emoji;
+  document.getElementById('r-msg').textContent=msg;
+  if(flags.size>0) document.getElementById('flag-summary').textContent=`🚩 You flagged ${flags.size} question${flags.size>1?'s':''} for review.`;
+  spawnConfetti();
+}
+function spawnConfetti(){
+  const rc=document.getElementById('result-card');
+  const cols=['#38bdf8','#34d399','#fbbf24','#f87171','#a78bfa','#fff','#f472b6'];
+  for(let i=0;i<70;i++){
+    const c=document.createElement('div');c.className='confetti-p';
+    const s=4+Math.random()*9;
+    c.style.cssText=`left:${Math.random()*100}%;top:0;width:${s}px;height:${s}px;background:${cols[~~(Math.random()*cols.length)]};border-radius:${Math.random()>.5?'50%':'3px'};animation-duration:${1.8+Math.random()*2}s;animation-delay:${Math.random()*0.6}s;`;
+    c.style.setProperty('--tx',`${(Math.random()-.5)*220}px`);
+    rc.appendChild(c);setTimeout(()=>c.remove(),5000);
+  }
+}
+function resetQuiz(){
+  clearInterval(qTimer);current=0;answers={};flags=new Set();correctCount=0;wrongCount=0;
+  document.getElementById('result-screen').classList.remove('show');
+  document.getElementById('flag-summary').textContent='';
+  render();updateStats();window.scrollTo({top:0,behavior:'smooth'});
+}
+
+document.getElementById('ps-l').textContent=TOTAL;
+</script>
+</body>
+</html>
